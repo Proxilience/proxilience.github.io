@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proxilience 0.1.0 beta: макеты</title>
+<link rel="icon" href="logo/proxilience.svg">
+<style>
+@font-face{font-family:"Sofia Sans";src:url(fonts/SofiaSans.ttf);font-weight:100 1000}
+:root{--bg:#fff;--panel:#edf2f2;--line:#cfd9d9;--ink:#071512;--soft:#4c5f5d;--scope:#e3efeb;--green:#08745a;--on-green:#fff;--red:#ff3b30;--warn:#8a5000;--desk:#d7e0e0;color-scheme:light}
+:root[data-theme=dark]{--bg:#000;--panel:#101918;--line:#263532;--ink:#eef5f3;--soft:#98aaa6;--scope:#06231e;--green:#3fd0a0;--on-green:#00251b;--warn:#f2b04b;--desk:#1b2624;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 16px/1.4 "Sofia Sans",sans-serif;transition:background .3s,color .3s}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;text-align:left}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:16px 24px}
+.bar b{font-size:18px}
+.stage{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;justify-content:center;padding:8px 24px 40px}
+.seg{display:inline-flex;background:var(--panel);border-radius:10px;padding:3px}
+.seg button{padding:7px 14px;border-radius:8px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--green);color:var(--on-green);font-weight:600}
+.app{background:var(--bg);overflow:hidden;display:flex;flex-direction:column;transition:background .3s}
+.win{width:1000px;height:680px;border-radius:9px;border:1px solid var(--line)}
+.phone{width:372px;height:780px;border-radius:38px;border:8px solid #22302d}
+.title{height:36px;display:flex;align-items:center;padding-left:12px;gap:8px;font-size:14px;color:var(--soft);flex:none}
+.title img{width:18px}.title span:first-of-type{flex:1}.title i{font-style:normal;width:44px;text-align:center}
+.body{flex:1;display:flex;min-height:0}
+.side{width:244px;padding:8px 12px 16px;display:flex;flex-direction:column;gap:4px;background:var(--panel)}
+.prof{display:block;width:100%;padding:10px 12px;border-radius:10px}
+.prof small,.muted{color:var(--soft);font-size:14px}.prof small{display:block}
+.side .prof.link{padding:10px 12px}
+.prof[aria-current=true]{background:var(--bg)}.prof b{font-weight:600}
+.grow{flex:1}
+main{flex:1;min-width:0;overflow:auto;padding:22px 30px}
+.phone main{padding:14px 18px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.top h2{flex:1;font-size:26px;font-weight:700;line-height:1.15}
+.btn{padding:11px 18px;border-radius:10px;background:var(--panel);font-weight:600}
+.btn.main{background:var(--green);color:var(--on-green)}
+.link{color:var(--green);font-weight:600;padding:6px 0}
+.home{display:grid;grid-template-columns:372px 1fr;gap:34px;align-items:start}
+.phone .home{grid-template-columns:1fr;gap:16px}
+.scope{position:relative;width:360px;height:360px;margin:auto}
+.phone .scope{width:300px;height:300px}
+.scope svg{position:absolute;inset:0;width:100%;height:100%}
+.sweep{position:absolute;inset:1.5%;border-radius:50%;opacity:0;background:conic-gradient(transparent 0 70%,color-mix(in srgb,var(--green) 55%,transparent));transition:opacity .5s}
+.connecting .sweep{opacity:1;animation:spin 1.6s linear infinite}
+.on .sweep{opacity:.65;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.blip{position:absolute;width:50px;height:50px;margin:-25px;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--red) 75%,transparent)) drop-shadow(0 0 12px var(--red));transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.scope .blip svg{inset:12%;width:76%;height:76%;overflow:visible}
+.on .blip{transform:none;animation:lit 6s linear infinite}
+/* Луч доходит до буквы на 15% оборота, его след занимает ещё 30% */
+@keyframes lit{0%,15%{opacity:0}16.3%{opacity:1}45%,100%{opacity:0}}
+.power{position:absolute;inset:34%;border-radius:50%;background:var(--bg);border:3px solid var(--green);display:grid;place-items:center;transition:background .3s,color .3s,transform .15s;color:var(--green)}
+.power:active{transform:scale(.95)}
+.on .power{background:var(--green);color:var(--on-green)}
+.power svg{position:static;width:44%;height:44%}
+.status{text-align:center;margin-top:12px}.status h3{font-size:24px;font-weight:700}
+.err h3{color:var(--warn)}
+.nums{font-variant-numeric:tabular-nums}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 18px}
+dt{color:var(--soft)}dd{margin:0;text-align:right;font-weight:600}
+.ip{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.sec{padding:16px 0;border-top:1px solid var(--line)}.sec:first-child{border:0;padding-top:4px}
+.row{display:flex;align-items:center;gap:12px}
+.row .grow{min-width:0}
+.traffic{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}.traffic b{font-size:20px}
+.steps{display:flex;gap:6px;margin:4px 0 22px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps i.d{background:var(--green)}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:640px}.phone .types{grid-template-columns:1fr}
+.pick{padding:12px 14px;border-radius:10px;background:var(--panel);border:2px solid transparent}
+.pick[aria-pressed=true]{border-color:var(--green)}.pick b,.pick small{display:block}.pick small{color:var(--soft);font-size:14px}
+.modes{display:grid;gap:8px;max-width:640px}
+label.f{display:block;margin-bottom:14px;max-width:640px}label.f span{display:block;margin-bottom:5px;color:var(--soft)}
+label.f input,textarea{width:100%;padding:11px 12px;border-radius:8px;border:1px solid var(--soft);background:var(--bg)}
+.two{display:grid;grid-template-columns:1fr 120px;gap:12px;max-width:640px}
+.foot{display:flex;gap:10px;margin-top:22px;max-width:640px}
+.rule{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);max-width:640px}
+.rule b{display:block;font-weight:600;overflow-wrap:anywhere}.rule .grow{min-width:0}
+.adds{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.sw{width:46px;height:27px;border-radius:14px;background:var(--soft);padding:3px;flex:none;transition:background .2s}
+.sw::after{content:"";display:block;width:21px;height:21px;border-radius:50%;background:var(--bg);transition:transform .2s}
+.sw[aria-checked=true]{background:var(--green)}.sw[aria-checked=true]::after{transform:translateX(19px)}
+.nav{display:flex;border-top:1px solid var(--line);flex:none;padding:6px 8px 14px}.nav button{flex:1;text-align:center;padding:10px 4px;border-radius:10px;color:var(--soft)}
+.nav [aria-current=true]{color:var(--green);font-weight:700}
+.about{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center;padding:28px 24px 48px;background:var(--bg)}
+.about p{max-width:52ch}
+@media (prefers-reduced-motion:reduce){.sweep,.blip{animation:none!important}*{transition:none!important}}
+[data-embed] .bar,[data-embed] .about,[data-embed=win] .phone,[data-embed=phone] .win{display:none}
+[data-embed] body{background:transparent}[data-embed] .stage{padding:0}
+</style>
+</head>
+<body>
+<div class="bar"><b>Макеты Proxilience</b>
+ <span>Тема <span class="seg" id="themes"></span></span>
+ <span>Состояние <span class="seg" id="states"></span></span>
+ <span>Экран <span class="seg" id="screens"></span></span>
+</div>
+<div class="stage"><div class="app win" id="win"></div><div class="app phone" id="phone"></div></div>
+<div class="about">
+ <img src="logo/proxilience.svg" width="180" alt="Логотип: радар с красной буквой P">
+ <img src="logo/proxilience.svg" width="64" alt=""><img src="logo/tray-on.svg" width="32" alt="Значок трея, включено"><img src="logo/tray-off.svg" width="32" alt="Значок трея, выключено"><img src="logo/tray-on.svg" width="16" alt=""><img src="logo/tray-off.svg" width="16" alt="">
+ <p>Большой логотип и упрощённый знак для трея: зелёный с красной P, когда прокси включён, серый, когда выключен.</p>
+</div>
+<script>
+const q = new URLSearchParams(location.hash.slice(1));
+const S = {theme:q.get('theme')||'auto', state:q.get('state')||'on', screen:q.get('screen')||'home', step:+q.get('step')||1, type:'VLESS', mode:2, prof:0, auto:true, tray:true, last:false, t:4271};
+const P = [['Рабочий','VLESS, всё кроме 4 правил'],['Домашний','WireGuard, весь трафик'],['Запасной','SOCKS5, только 2 правила']];
+const T = [['HTTPS','Адрес, порт, логин и пароль'],['SOCKS5','Адрес, порт, логин и пароль'],['WireGuard','Ключи или файл .conf'],['Shadowsocks','Метод и пароль или ссылка ss://'],['VMess','UUID или ссылка vmess://'],['VLESS','UUID или ссылка vless://'],['Trojan','Пароль или ссылка trojan://']];
+const M = [['Весь трафик','Через прокси идёт всё'],['Только выбранное','Остальное идёт напрямую'],['Всё, кроме выбранного','Выбранное идёт напрямую']];
+const ST = {off:['Выключено','Трафик идёт напрямую'],connecting:['Подключаюсь','Проверяю сервер'],on:['Включено','Работает '],error:['Сервер не отвечает','Проверьте адрес и порт в профиле']};
+const time = () => [S.t/3600,S.t/60%60,S.t%60].map(n=>String(Math.floor(n)).padStart(2,'0')).join(':');
+const sw = (k,name) => `<button class="sw" role="switch" aria-checked="${S[k]}" aria-label="${name}" data-tog="${k}"></button>`;
+
+const scope = () => `<div class="scope">
+ <svg viewBox="0 0 400 400" fill="none" stroke="var(--green)"><circle cx="200" cy="200" r="194" fill="var(--scope)" stroke-width="3"/><g stroke-opacity=".4" stroke-width="1.5"><circle cx="200" cy="200" r="110"/><circle cx="200" cy="200" r="152"/><path d="M6 200H394M200 6V394"/></g><g fill="var(--soft)" stroke="none" font-size="12"><text x="205" y="104">50 мс</text><text x="205" y="62">150 мс</text></g></svg>
+ <div class="sweep"></div><div class="blip" style="left:75.5%;top:32%"><svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 20V4H12a4.7 4.7 0 0 1 0 9.4H7.5"/></svg></div>
+ <button class="power" data-act="power" aria-label="${S.state=='on'?'Выключить':'Включить'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8M6.5 6.5a8 8 0 1 0 11 0"/></svg></button></div>
+ <div class="status ${S.state=='error'?'err':''}"><h3 role="status">${ST[S.state][0]}</h3><p class="muted nums">${ST[S.state][1]}${S.state=='on'?`<span class="clock">${time()}</span>`:''}</p></div>`;
+
+const home = ph => `<div class="top"><h2>${P[S.prof][0]}</h2><button class="btn" data-go="rules">Изменить</button></div>
+<div class="home ${S.state}"><div>${scope()}</div><div>
+ <section class="sec">${S.state=='on'?`<div class="row"><div class="grow"><p class="muted">Вас видят как</p><p class="ip nums">203.0.113.24</p></div></div>
+ <dl style="margin-top:10px"><dt>Страна</dt><dd>Нидерланды</dd><dt>Город</dt><dd>Амстердам</dd><dt>Провайдер</dt><dd>Example Hosting</dd><dt>ASN</dt><dd>AS64500</dd><dt>Часовой пояс</dt><dd>UTC+1</dd><dt>Тип адреса</dt><dd>Дата-центр</dd></dl>`:`<p>Здесь появятся IP, страна и провайдер прокси.</p><p class="muted" style="margin-top:6px">Проверку можно запустить, не включая прокси.</p>`}</section>
+ <section class="sec"><div class="row"><div class="grow"><b>${S.state=='on'?'Прокси работает':S.state=='error'?'Проверка не прошла':'Не проверялся'}</b><p class="muted">${S.state=='on'?'Задержка 86 мс':S.state=='error'?'Нет ответа за 5 секунд':'Сервер, трафик и задержка'}</p></div><button class="btn">Проверить</button></div></section>
+ ${S.state=='on'?`<section class="sec traffic nums"><span class="muted">Загрузка</span><span class="muted">Отдача</span><b>4,2 МБ/с</b><b>310 КБ/с</b><span class="muted">всего 1,8 ГБ</span><span class="muted">всего 126 МБ</span></section>`:''}
+ <section class="sec"><div class="row"><div class="grow"><b>Всё, кроме выбранного</b><p class="muted">${ph?'2 приложения, 1 подсеть':'1 программа, 1 папка, 2 адреса'}</p></div><button class="link" data-go="rules">Настроить</button></div></section>
+</div></div>`;
+
+const modes = () => `<div class="modes">${M.map((m,i)=>`<button class="pick" aria-pressed="${S.mode==i}" data-mode="${i}"><b>${m[0]}</b><small>${m[1]}</small></button>`).join('')}</div>`;
+const list = ph => S.mode==0?'':`<div class="adds">${(ph?['Приложения','IP или подсеть','Домен']:['Программа .exe','Папка','IP или подсеть','Домен']).map(x=>`<button class="btn">+ ${x}</button>`).join('')}</div>
+ ${(ph?[['Банк','Приложение'],['Карты','Приложение'],['192.168.0.0/16','Подсеть']]:[['steam.exe','C:\\Program Files (x86)\\Steam'],['D:\\Games','Папка, все программы внутри'],['192.168.0.0/16','Подсеть'],['example.com','Домен и поддомены']]).map(r=>`<div class="rule"><div class="grow"><b>${r[0]}</b><span class="muted">${r[1]}</span></div><button class="link" aria-label="Удалить ${r[0]}">Удалить</button></div>`).join('')}`;
+
+const wizard = ph => { const n=S.step, h=['Как назвать профиль?','Какой у вас прокси?','Данные '+S.type,'Что пускать через прокси?'][n-1];
+ const b = [`<label class="f"><span>Имя профиля</span><input value="Профиль 4"></label><p class="muted">Можно оставить как есть и переименовать позже.</p>`,
+ `<div class="types">${T.map(t=>`<button class="pick" aria-pressed="${S.type==t[0]}" data-type="${t[0]}"><b>${t[0]}</b><small>${t[1]}</small></button>`).join('')}</div>`,
+ `<label class="f"><span>Ссылка. Вставьте её, и поля ниже заполнятся сами</span><input placeholder="vless://"></label><div class="two"><label class="f"><span>Сервер</span><input value="proxy.example.com"></label><label class="f"><span>Порт</span><input value="443"></label></div><label class="f"><span>UUID</span><input type="password" value="00000000-0000"></label><button class="link">Транспорт, TLS и Reality</button>`,
+ modes()+list(ph)][n-1];
+ return `<div class="top"><h2>${h}</h2><button class="link" data-go="home">Отмена</button></div><div class="steps" role="img" aria-label="Шаг ${n} из 4">${[1,2,3,4].map(i=>`<i class="${i<=n?'d':''}"></i>`).join('')}</div>${b}
+ <div class="foot">${n>1?'<button class="btn" data-step="-1">Назад</button>':''}<span class="grow"></span>${n==4?'<button class="btn" data-go="home">Пропустить</button>':''}<button class="btn main" data-step="1">${n==4?'Создать профиль':'Далее'}</button></div>`; };
+
+const rules = ph => `<div class="top"><h2>${P[S.prof][0]}</h2><button class="btn main" data-go="home">Сохранить</button></div><div class="seg" style="margin-bottom:18px"><button aria-pressed="false">Подключение</button><button aria-pressed="true">Туннелирование</button></div>${modes()}${list(ph)}`;
+const settings = ph => `<div class="top"><h2>Настройки</h2></div><section class="sec"><p style="margin-bottom:8px">Тема</p><div class="seg">${[['auto','Как в системе'],['light','Светлая'],['dark','Тёмная']].map(t=>`<button aria-pressed="${S.theme==t[0]}" data-theme-set="${t[0]}">${t[1]}</button>`).join('')}</div></section>
+ ${(ph?[['last','Подключаться после перезагрузки','Последний включённый профиль']]:[['auto','Запускать вместе с Windows','Приложение откроется свёрнутым в трей'],['last','Подключаться при запуске','Последний включённый профиль'],['tray','Сворачивать в трей при закрытии','Прокси продолжит работать']]).map(r=>`<section class="sec row"><div class="grow"><b>${r[1]}</b><p class="muted">${r[2]}</p></div>${sw(r[0],r[1])}</section>`).join('')}
+ <section class="sec"><b>Proxilience 0.1.0 beta</b><p class="muted">Лицензия GPLv3, движок sing-box</p></section>`;
+const profs = () => P.map((p,i)=>`<button class="prof" aria-current="${S.prof==i&&S.screen!='wizard'&&S.screen!='settings'}" data-prof="${i}"><b>${p[0]}</b><small>${p[1]}</small></button>`).join('');
+const profiles = () => `<div class="top"><h2>Профили</h2></div>${profs()}<button class="btn main" style="margin-top:14px" data-go="wizard">Новый профиль</button>`;
+const V = {home,wizard,rules,settings,profiles};
+
+if(q.get('embed'))document.documentElement.dataset.embed=q.get('embed');
+function seg(id,items,key){document.getElementById(id).innerHTML=items.map(i=>`<button aria-pressed="${S[key]==i[0]}" data-set="${key}:${i[0]}">${i[1]}</button>`).join('')}
+function render(){
+ document.documentElement.dataset.theme = S.theme=='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'):S.theme;
+ seg('themes',[['auto','Системная'],['light','Светлая'],['dark','Тёмная']],'theme');
+ seg('states',[['off','Выключено'],['connecting','Подключение'],['on','Включено'],['error','Ошибка']],'state');
+ seg('screens',[['home','Главный'],['wizard','Новый профиль'],['rules','Туннелирование'],['settings','Настройки']],'screen');
+ win.innerHTML=`<div class="title"><img src="logo/proxilience.svg" alt=""><span>Proxilience</span><i>─</i><i>□</i><i>✕</i></div><div class="body"><nav class="side" aria-label="Профили">${profs()}<button class="prof link" data-go="wizard">Новый профиль</button><span class="grow"></span><button class="prof" aria-current="${S.screen=='settings'}" data-go="settings">Настройки</button></nav><main>${V[S.screen=='profiles'?'home':S.screen](false)}</main></div>`;
+ phone.innerHTML=`<div class="title" style="padding:0 22px"><span>18:04</span></div><main>${V[S.screen](true)}</main>${S.screen=="wizard"?"":`<nav class="nav">${[['home','Главная'],['profiles','Профили'],['settings','Настройки']].map(n=>`<button aria-current="${S.screen==n[0]}" data-go="${n[0]}">${n[1]}</button>`).join('')}</nav>`}`;
+}
+let timer;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.set){const [k,v]=d.set.split(':');S[k]=v;S.step=1;clearTimeout(timer)}
+ else if(d.themeSet)S.theme=d.themeSet; else if(d.go){S.screen=d.go;S.step=1}
+ else if(d.prof){S.prof=+d.prof;S.screen='home'} else if(d.type)S.type=d.type; else if(d.mode)S.mode=+d.mode; else if(d.tog)S[d.tog]=!S[d.tog];
+ else if(d.step){S.step+=+d.step;if(S.step>4){S.step=1;S.screen='home'}}
+ else if(d.act){clearTimeout(timer);if(S.state=='on'||S.state=='connecting')S.state='off';else{S.state='connecting';S.t=0;timer=setTimeout(()=>{S.state='on';render()},2200)}}
+ else return; render()});
+const win=document.getElementById('win'),phone=document.getElementById('phone');
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',render);
+setInterval(()=>{if(S.state=='on'){S.t++;document.querySelectorAll('.clock').forEach(c=>c.textContent=time())}},1000);
+render();
+</script>
+</body>
+</html>

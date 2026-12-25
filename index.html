@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proxilience: прокси для Windows и Android</title>
+<meta name="description" content="Приложение для подключения прокси и VPN-протоколов с выбором программ, папок и адресов.">
+<link rel="icon" href="logo/proxilience.svg">
+<style>
+@font-face{font-family:"Sofia Sans";src:url(fonts/SofiaSans.ttf);font-weight:100 1000;font-display:swap}
+:root{--bg:#fff;--panel:#edf2f2;--line:#cfd9d9;--ink:#071512;--soft:#4c5f5d;--scope:#e3efeb;--green:#08745a;--on-green:#fff;--red:#ff3b30;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--panel:#101918;--line:#263532;--ink:#eef5f3;--soft:#98aaa6;--scope:#06231e;--green:#3fd0a0;--on-green:#00251b;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.5 "Sofia Sans",sans-serif;overflow-x:hidden}
+h1,h2,h3,p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:0 28px}
+header{position:relative;z-index:2}
+header .wrap{display:flex;align-items:center;gap:26px;padding-top:18px;padding-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;text-decoration:none;margin-right:auto}
+.brand img{width:36px}
+header a:not(.brand){text-decoration:none;color:var(--soft)}header a:hover{color:var(--ink)}
+.hero{position:relative;min-height:680px;display:flex;align-items:center}
+.hero .text{position:relative;z-index:1;max-width:560px;padding:60px 0}
+h1{font-size:clamp(44px,6.4vw,82px);line-height:.98;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.lead{margin:24px 0 30px;font-size:22px;color:var(--soft);max-width:26em;text-wrap:balance}
+.btn{display:inline-block;padding:14px 24px;border-radius:12px;background:var(--green);color:var(--on-green);font-weight:700;text-decoration:none}
+.btn.alt{background:var(--panel);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.radar{position:absolute;width:620px;height:620px;right:-110px;top:10px;border-radius:50%;background:var(--scope);border:4px solid var(--green)}
+.radar::before,.radar::after{content:"";position:absolute;border:2px solid color-mix(in srgb,var(--green) 40%,transparent);border-radius:50%;inset:17%}
+.radar::after{inset:34%}
+.cross{position:absolute;inset:0;border-radius:50%;background:linear-gradient(var(--green),var(--green)) center/100% 2px no-repeat,linear-gradient(var(--green),var(--green)) center/2px 100% no-repeat;opacity:.35}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 68%,color-mix(in srgb,var(--green) 60%,transparent));animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.target{position:absolute;left:58%;top:22%;width:124px;height:124px;filter:drop-shadow(0 0 8px color-mix(in srgb,var(--red) 75%,transparent)) drop-shadow(0 0 28px var(--red));animation:found 7s linear infinite}
+.target svg{position:absolute;inset:10%;width:80%;height:80%;overflow:visible}
+/* луч проходит P примерно на 8% оборота */
+@keyframes found{0%,7%{transform:none}10%{transform:scale(1.14)}20%,100%{transform:none}}
+section{padding:92px 0}
+h2{font-size:clamp(34px,4.2vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.sub{margin-top:14px;color:var(--soft);max-width:38em}
+.demo{background:var(--panel)}
+.demo iframe{display:block;border:0;margin:38px auto 0;width:1002px;height:682px;max-width:none}
+.demo .ph{display:none;width:374px;height:782px}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.modes{display:grid;gap:8px;margin-top:28px}
+.modes button{font:inherit;color:inherit;text-align:left;cursor:pointer;padding:14px 18px;border-radius:12px;border:2px solid transparent;background:var(--panel)}
+.modes button[aria-pressed=true]{border-color:var(--green)}
+.modes b,.modes span{display:block}.modes span{color:var(--soft);font-size:17px}
+.route{list-style:none;margin:0;padding:0}
+.route li{display:grid;grid-template-columns:1fr auto;gap:4px 18px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
+.route b{display:block;overflow-wrap:anywhere}.route small{color:var(--soft);font-size:16px}
+.via{padding:6px 14px;border-radius:9px;background:var(--panel);color:var(--soft);font-weight:600;transition:background .3s,color .3s}
+.via.p{background:var(--green);color:var(--on-green)}
+.protos{font-size:clamp(34px,5.6vw,72px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin-top:28px;color:var(--green)}
+.protos span{white-space:nowrap;margin-right:.45em;display:inline-block}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;margin-top:40px}
+.facts h3{font-size:24px;line-height:1.2;margin-bottom:6px}.facts p{color:var(--soft)}
+.get{background:var(--scope)}
+.dl{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.dl h3{font-size:28px;line-height:1.2}.dl p{color:var(--soft)}
+.soon{color:var(--ink);font-weight:600;padding:14px 24px;border:2px dashed var(--soft);border-radius:12px}
+footer{padding:32px 0;color:var(--soft);font-size:17px}
+@media (max-width:1100px){.demo .pc{display:none}.demo .ph{display:block}
+ .hero{display:block;min-height:0;padding-top:340px;padding-bottom:64px}.hero .text{padding:0}
+ .radar{width:310px;height:310px;top:8px;right:-40px}.target{width:70px;height:70px}}
+@media (max-width:860px){
+ .split,.facts{grid-template-columns:1fr;gap:36px}section{padding:64px 0}
+ header a:not(.brand):not(.keep){display:none}}
+@media (max-width:430px){.wrap{padding-left:18px;padding-right:18px}.dl{grid-template-columns:1fr}.soon,.dl .btn{justify-self:start}.demo .wrap{padding-left:0;padding-right:0}.demo h2,.demo .sub{padding:0 18px}.demo .ph{zoom:.94}}
+@media (prefers-reduced-motion:reduce){.sweep,.target{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#top"><img src="logo/proxilience.svg" alt="">Proxilience</a><a href="#demo">Демо</a><a href="#split">Туннелирование</a><a class="keep" href="#download">Скачать</a></div></header>
+<main id="top">
+<div class="hero wrap">
+ <div class="radar" aria-hidden="true"><div class="cross"></div><div class="sweep"></div><div class="target"><svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 20V4H12a4.7 4.7 0 0 1 0 9.4H7.5"/></svg></div></div>
+ <div class="text"><h1>Прокси там, где он нужен</h1><p class="lead">Proxilience подключает ваш прокси на Windows и Android. Вы решаете, какие программы и адреса пойдут через него.</p>
+ <div class="acts"><a class="btn" href="#download">Скачать</a><a class="btn alt" href="#demo">Попробовать демо</a></div></div>
+</div>
+<section class="demo" id="demo"><div class="wrap"><h2>Нажмите кнопку на радаре</h2><p class="sub">Это демо в браузере, данные в нём вымышленные. Включите прокси, создайте профиль, загляните в настройки.</p>
+ <iframe class="pc" src="demo.html#embed=win&state=off" title="Демо Proxilience для Windows" loading="lazy"></iframe>
+ <iframe class="ph" src="demo.html#embed=phone&state=off" title="Демо Proxilience для Android" loading="lazy"></iframe></div></section>
+<section id="split"><div class="wrap split"><div><h2>Что пустить через прокси</h2><p class="sub">Выберите режим и посмотрите, куда пойдёт трафик.</p><div class="modes" id="modes"></div></div><ul class="route" id="route" aria-live="polite"></ul></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>Подключает семь типов прокси</h2><p class="protos"><span>HTTPS</span><span>SOCKS5</span><span>WireGuard</span><span>Shadowsocks</span><span>VMess</span><span>VLESS</span><span>Trojan</span></p>
+ <div class="facts"><div><h3>Показывает, кем вас видят</h3><p>IP, страна, город, провайдер, ASN, часовой пояс и тип адреса.</p></div><div><h3>Проверяет прокси до включения</h3><p>Отвечает ли сервер, проходит ли трафик и какая задержка.</p></div><div><h3>Не мешает работать</h3><p>На Windows запускается вместе с системой и сворачивается в трей.</p></div><div><h3>Шифрует пароли и ключи</h3><p>Они хранятся на вашем устройстве под защитой Windows или Android.</p></div></div></div></section>
+<section class="get" id="download"><div class="wrap"><h2>Скачать Proxilience</h2><p class="sub">Бета 0.1.2. APK для старых 32-битных телефонов и контрольные суммы лежат <a href="https://github.com/dolvyx/proxilience/releases/tag/v0.1.2-beta">на странице выпуска</a>.</p><div id="files" style="margin-top:26px"></div></div></section>
+</main>
+<footer><div class="wrap">Proxilience, лицензия GPLv3. <a href="https://github.com/dolvyx/proxilience">Исходный код</a>. Работает на движке sing-box.</div></footer>
+<script>
+// При новом выпуске обновите ссылки здесь и номер версии выше.
+const FILES = [
+ {name:'Windows', info:'Установщик MSI, 64-бит', url:'https://github.com/dolvyx/proxilience/releases/download/v0.1.2-beta/Proxilience-0.1.2-beta-x64.msi'},
+ {name:'Android', info:'Файл APK, Android 7 и новее', url:'https://github.com/dolvyx/proxilience/releases/download/v0.1.2-beta/Proxilience-0.1.2-beta-arm64.apk'},
+];
+document.getElementById('files').innerHTML = FILES.map(f=>`<div class="dl"><div><h3>${f.name}</h3><p>${f.info}</p></div>${f.url?`<a class="btn" href="${f.url}" download>Скачать для ${f.name}</a>`:'<span class="soon">Скоро</span>'}</div>`).join('');
+const M=[['Весь трафик','Через прокси идёт всё'],['Только выбранное','Остальное идёт напрямую'],['Всё, кроме выбранного','Выбранное идёт напрямую']];
+const R=[['browser.exe','Программа, выбрана',1],['D:\\Games','Папка, выбрана вместе со всем внутри',1],['203.0.113.0/24','Подсеть, выбрана',1],['mail.exe','Программа, не выбрана',0],['example.com','Домен, не выбран',0]];
+let mode=1;
+const modes=document.getElementById('modes'),route=document.getElementById('route');
+modes.innerHTML=M.map((m,i)=>`<button data-i="${i}"><b>${m[0]}</b><span>${m[1]}</span></button>`).join('');
+route.innerHTML=R.map(r=>`<li><div><b>${r[0]}</b><small>${r[1]}</small></div><span class="via"></span></li>`).join('');
+function draw(){[...modes.children].forEach((b,i)=>b.setAttribute('aria-pressed',i==mode));
+ [...route.querySelectorAll('.via')].forEach((v,i)=>{const p=mode==0||(mode==1)==!!R[i][2];v.classList.toggle('p',p);v.textContent=p?'через прокси':'напрямую'})}
+modes.addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode=+b.dataset.i;draw()}});draw();
+</script>
+</body>
+</html>
