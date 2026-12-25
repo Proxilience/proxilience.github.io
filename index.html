@@ -87,14 +87,14 @@ footer{padding:32px 0;color:var(--soft);font-size:17px}
 <section id="split"><div class="wrap split"><div><h2>Что пустить через прокси</h2><p class="sub">Выберите режим и посмотрите, куда пойдёт трафик.</p><div class="modes" id="modes"></div></div><ul class="route" id="route" aria-live="polite"></ul></div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Подключает семь типов прокси</h2><p class="protos"><span>HTTPS</span><span>SOCKS5</span><span>WireGuard</span><span>Shadowsocks</span><span>VMess</span><span>VLESS</span><span>Trojan</span></p>
  <div class="facts"><div><h3>Показывает, кем вас видят</h3><p>IP, страна, город, провайдер, ASN, часовой пояс и тип адреса.</p></div><div><h3>Проверяет прокси до включения</h3><p>Отвечает ли сервер, проходит ли трафик и какая задержка.</p></div><div><h3>Не мешает работать</h3><p>На Windows запускается вместе с системой и сворачивается в трей.</p></div><div><h3>Шифрует пароли и ключи</h3><p>Они хранятся на вашем устройстве под защитой Windows или Android.</p></div></div></div></section>
-<section class="get" id="download"><div class="wrap"><h2>Скачать Proxilience</h2><p class="sub">Бета 0.1.2. APK для старых 32-битных телефонов и контрольные суммы лежат <a href="https://github.com/dolvyx/proxilience/releases/tag/v0.1.2-beta">на странице выпуска</a>.</p><div id="files" style="margin-top:26px"></div></div></section>
+<section class="get" id="download"><div class="wrap"><h2>Скачать Proxilience</h2><p class="sub">Бета 0.1.2. APK для старых 32-битных телефонов и контрольные суммы лежат <a href="https://github.com/Proxilience/proxilience/releases/tag/v0.1.2-beta">на странице выпуска</a>.</p><div id="files" style="margin-top:26px"></div></div></section>
 </main>
-<footer><div class="wrap">Proxilience, лицензия GPLv3. <a href="https://github.com/dolvyx/proxilience">Исходный код</a>. Работает на движке sing-box.</div></footer>
+<footer><div class="wrap">Proxilience, лицензия GPLv3. <a href="https://github.com/Proxilience/proxilience">Исходный код</a>. Работает на движке sing-box.</div></footer>
 <script>
 // При новом выпуске обновите ссылки здесь и номер версии выше.
 const FILES = [
- {name:'Windows', info:'Установщик MSI, 64-бит', url:'https://github.com/dolvyx/proxilience/releases/download/v0.1.2-beta/Proxilience-0.1.2-beta-x64.msi'},
- {name:'Android', info:'Файл APK, Android 7 и новее', url:'https://github.com/dolvyx/proxilience/releases/download/v0.1.2-beta/Proxilience-0.1.2-beta-arm64.apk'},
+ {name:'Windows', info:'Установщик MSI, 64-бит', url:'https://github.com/Proxilience/proxilience/releases/download/v0.1.2-beta/Proxilience-0.1.2-beta-x64.msi'},
+ {name:'Android', info:'Файл APK, Android 7 и новее', url:'https://github.com/Proxilience/proxilience/releases/download/v0.1.2-beta/Proxilience-0.1.2-beta-arm64.apk'},
 ];
 document.getElementById('files').innerHTML = FILES.map(f=>`<div class="dl"><div><h3>${f.name}</h3><p>${f.info}</p></div>${f.url?`<a class="btn" href="${f.url}" download>Скачать для ${f.name}</a>`:'<span class="soon">Скоро</span>'}</div>`).join('');
 const M=[['Весь трафик','Через прокси идёт всё'],['Только выбранное','Остальное идёт напрямую'],['Всё, кроме выбранного','Выбранное идёт напрямую']];
