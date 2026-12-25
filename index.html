@@ -12,7 +12,9 @@
 @media (prefers-color-scheme:dark){:root{--bg:#000;--panel:#101918;--line:#263532;--ink:#eef5f3;--soft:#98aaa6;--scope:#06231e;--green:#3fd0a0;--on-green:#00251b;color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.5 "Sofia Sans",sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 19px/1.5 "Sofia Sans",sans-serif}
+/* луч радара вылезает за край и без этого растягивает страницу на телефоне */
+main{overflow:hidden;overflow:clip}
 h1,h2,h3,p{margin:0}a{color:inherit}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}
 .wrap{max-width:1160px;margin:auto;padding:0 28px}
@@ -43,7 +45,8 @@ h2{font-size:clamp(34px,4.2vw,54px);line-height:1.05;font-weight:800;letter-spac
 .sub{margin-top:14px;color:var(--soft);max-width:38em}
 .demo{background:var(--panel)}
 .demo iframe{display:block;border:0;margin:38px auto 0;width:1002px;height:682px;max-width:none}
-.demo .ph{display:none;width:374px;height:782px}
+.phbox{display:none;margin:38px auto 0;width:calc(374px*var(--z,1));height:calc(782px*var(--z,1))}
+.phbox .ph{margin:0;width:374px;height:782px;transform:scale(var(--z,1));transform-origin:0 0}
 .split{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
 .modes{display:grid;gap:8px;margin-top:28px}
 .modes button{font:inherit;color:inherit;text-align:left;cursor:pointer;padding:14px 18px;border-radius:12px;border:2px solid transparent;background:var(--panel)}
@@ -63,13 +66,21 @@ h2{font-size:clamp(34px,4.2vw,54px);line-height:1.05;font-weight:800;letter-spac
 .dl h3{font-size:28px;line-height:1.2}.dl p{color:var(--soft)}
 .soon{color:var(--ink);font-weight:600;padding:14px 24px;border:2px dashed var(--soft);border-radius:12px}
 footer{padding:32px 0;color:var(--soft);font-size:17px}
-@media (max-width:1100px){.demo .pc{display:none}.demo .ph{display:block}
- .hero{display:block;min-height:0;padding-top:340px;padding-bottom:64px}.hero .text{padding:0}
- .radar{width:310px;height:310px;top:8px;right:-40px}.target{width:70px;height:70px}}
+@media (max-width:1100px){.demo .pc{display:none}.phbox{display:block}
+ .hero{min-height:440px}.hero .text{padding:40px 0;max-width:calc(100% - 270px)}
+ .radar{width:310px;height:310px;top:calc(50% - 155px);right:-30px}.target{width:70px;height:70px}}
 @media (max-width:860px){
  .split,.facts{grid-template-columns:1fr;gap:36px}section{padding:64px 0}
  header a:not(.brand):not(.keep){display:none}}
-@media (max-width:430px){.wrap{padding-left:18px;padding-right:18px}.dl{grid-template-columns:1fr}.soon,.dl .btn{justify-self:start}.demo .wrap{padding-left:0;padding-right:0}.demo h2,.demo .sub{padding:0 18px}.demo .ph{zoom:.94}}
+@media (max-width:600px){
+ body{font-size:18px}.wrap{padding-left:20px;padding-right:20px}section{padding:56px 0}
+ .hero{display:block;min-height:0;padding-top:304px;padding-bottom:52px}.hero .text{padding:0;max-width:none}
+ .radar{width:280px;height:280px;top:4px;right:auto;left:calc(50% - 140px);border-width:3px}.target{width:62px;height:62px}
+ h1{font-size:clamp(38px,11.6vw,52px)}.lead{margin:18px 0 26px;font-size:20px}
+ .acts .btn{flex:1 0 auto;padding:14px 18px;text-align:center}
+ .protos{font-size:clamp(30px,9.4vw,44px)}.facts{gap:28px}
+ .dl{gap:12px 16px;padding:18px 0}.dl:has(.btn){grid-template-columns:1fr}.dl .btn{justify-self:start}.dl h3{font-size:24px}.dl p{font-size:17px;line-height:1.35}
+ .soon{padding:9px 18px}}
 @media (prefers-reduced-motion:reduce){.sweep,.target{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -83,7 +94,7 @@ footer{padding:32px 0;color:var(--soft);font-size:17px}
 </div>
 <section class="demo" id="demo"><div class="wrap"><h2>Нажмите кнопку на радаре</h2><p class="sub">Это демо в браузере, данные в нём вымышленные. Включите прокси, создайте профиль, загляните в настройки.</p>
  <iframe class="pc" src="demo.html#embed=win&state=off" title="Демо Proxilience для Windows" loading="lazy"></iframe>
- <iframe class="ph" src="demo.html#embed=phone&state=off" title="Демо Proxilience для Android" loading="lazy"></iframe></div></section>
+ <div class="phbox"><iframe class="ph" src="demo.html#embed=phone&state=off" title="Демо Proxilience для Android" loading="lazy"></iframe></div></div></section>
 <section id="split"><div class="wrap split"><div><h2>Что пустить через прокси</h2><p class="sub">Выберите режим и посмотрите, куда пойдёт трафик.</p><div class="modes" id="modes"></div></div><ul class="route" id="route" aria-live="polite"></ul></div></section>
 <section style="padding-top:0"><div class="wrap"><h2>Подключает семь типов прокси</h2><p class="protos"><span>HTTPS</span><span>SOCKS5</span><span>WireGuard</span><span>Shadowsocks</span><span>VMess</span><span>VLESS</span><span>Trojan</span></p>
  <div class="facts"><div><h3>Показывает, кем вас видят</h3><p>IP, страна, город, провайдер, ASN, часовой пояс и тип адреса.</p></div><div><h3>Проверяет прокси до включения</h3><p>Отвечает ли сервер, проходит ли трафик и какая задержка.</p></div><div><h3>Не мешает работать</h3><p>На Windows запускается вместе с системой и сворачивается в трей.</p></div><div><h3>Шифрует пароли и ключи</h3><p>Они хранятся на вашем устройстве под защитой Windows или Android.</p></div></div></div></section>
@@ -99,6 +110,9 @@ const FILES = [
  {name:'Linux', info:'Версия в планах', url:''},
 ];
 document.getElementById('files').innerHTML = FILES.map(f=>`<div class="dl"><div><h3>${f.name}</h3><p>${f.info}</p></div>${f.url?`<a class="btn" href="${f.url}" download>Скачать для ${f.name}</a>`:'<span class="soon">Скоро</span>'}</div>`).join('');
+// Макет телефона целиком помещается в узкий экран
+const fit=()=>document.documentElement.style.setProperty('--z',Math.min(1,(document.documentElement.clientWidth-40)/374));
+fit();addEventListener('resize',fit);
 const M=[['Весь трафик','Через прокси идёт всё'],['Только выбранное','Остальное идёт напрямую'],['Всё, кроме выбранного','Выбранное идёт напрямую']];
 const R=[['browser.exe','Программа, выбрана',1],['D:\\Games','Папка, выбрана вместе со всем внутри',1],['203.0.113.0/24','Подсеть, выбрана',1],['mail.exe','Программа, не выбрана',0],['example.com','Домен, не выбран',0]];
 let mode=1;
