@@ -95,6 +95,8 @@ footer{padding:32px 0;color:var(--soft);font-size:17px}
 const FILES = [
  {name:'Windows', info:'Установщик MSI, 64-бит', url:''},
  {name:'Android', info:'Файл APK, Android 7 и новее', url:''},
+ {name:'macOS', info:'Версия в планах', url:''},
+ {name:'Linux', info:'Версия в планах', url:''},
 ];
 document.getElementById('files').innerHTML = FILES.map(f=>`<div class="dl"><div><h3>${f.name}</h3><p>${f.info}</p></div>${f.url?`<a class="btn" href="${f.url}" download>Скачать для ${f.name}</a>`:'<span class="soon">Скоро</span>'}</div>`).join('');
 const M=[['Весь трафик','Через прокси идёт всё'],['Только выбранное','Остальное идёт напрямую'],['Всё, кроме выбранного','Выбранное идёт напрямую']];
